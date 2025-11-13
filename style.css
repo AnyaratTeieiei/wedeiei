@@ -1,0 +1,222 @@
+/* --- การตั้งค่าพื้นฐาน & ฟอนต์ --- */
+body {
+    /* เปลี่ยนฟอนต์หลักเป็น Kanit */
+    font-family: 'Kanit', sans-serif;
+    background-color: #FFF0F5; /* สีชมพูอ่อนๆ */
+    color: #5D4037;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+/* หัวข้อหลัก (ใช้ที่ h1 หน้าแรก และ h2 หน้าการ์ด) */
+h1, h2 {
+    color: #E91E63; /* สีชมพูเข้ม */
+    font-weight: 600;
+}
+
+/* --- 1. สไตล์หน้าแรก (index.html) --- */
+
+/* กล่องข้อความหน้าแรก */
+.container {
+    background: #FFFFFF;
+    padding: 30px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* หัวใจเต้นได้ */
+.heart {
+    font-size: 5rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* ปุ่มกด */
+button {
+    background-color: #FF69B4; /* สีชมพูสดใส */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    /* เปลี่ยนฟอนต์ปุ่มเป็น Kanit */
+    font-family: 'Kanit', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05); /* ขยายเล็กน้อยเวลากด */
+}
+
+
+/* --- 2. สไตล์หน้าการ์ด (card.html) - ดีไซน์ใหม่ --- */
+
+/* ลบการตั้งค่าฟอนต์ 'Charm' ออก
+   เพื่อให้ .card-title-inside, .card-greeting ฯลฯ
+   ใช้ฟอนต์ Kanit จาก body โดยอัตโนมัติ
+*/
+
+/* กล่องหุ้มการ์ดทั้งหมด */
+.card-container-wrapper {
+    position: relative;
+    width: 380px;
+    height: 500px;
+    perspective: 1000px; /* ทำให้มีมิติ 3D */
+}
+
+/* สไตล์ร่วมของด้านหน้าและด้านหลังการ์ด */
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden; /* ซ่อนด้านหลังตอนพลิก */
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    box-sizing: border-box; /* ทำให้ padding ไม่ขยายกล่อง */
+    transition: transform 0.8s;
+}
+
+/* ด้านหน้าการ์ด (ปก) */
+.card-front {
+    background: linear-gradient(135deg, #FFD1DC 0%, #FFF0F5 100%); /* ชมพูไล่สี */
+    color: #C2185B;
+    border: 3px dashed #FFC0CB;
+    z-index: 2; /* อยู่ด้านหน้า */
+    transform: rotateY(0deg);
+}
+
+/* ด้านหลังการ์ด (ด้านใน) */
+.card-back {
+    background: #FFFFF0; /* สีครีมอ่อนๆ */
+    color: #5D4037;
+    border: 3px solid #FFECB3; /* ขอบทองอ่อนๆ */
+    transform: rotateY(180deg); /* ซ่อนไว้ด้านหลัง */
+}
+
+/* เอฟเฟกต์เปิดการ์ด (เมื่อเอาเมาส์วาง) */
+.card-container-wrapper:hover .card-front {
+    transform: rotateY(-180deg); /* พลิกด้านหน้าไปซ้าย */
+}
+
+.card-container-wrapper:hover .card-back {
+    transform: rotateY(0deg); /* พลิกด้านหลังมาแทน */
+}
+
+/* หัวข้อบนปกการ์ด */
+.card-title {
+    /* ใช้ฟอนต์ Kanit (จาก body) */
+    font-size: 2.2rem;
+    color: #E91E63;
+    margin-bottom: 15px;
+}
+
+/* หัวข้อด้านในการ์ด */
+.card-title-inside {
+    /* ใช้ฟอนต์ Kanit (จาก body) */
+    font-size: 2rem;
+    color: #D81B60;
+    margin-bottom: 20px;
+}
+
+/* คำทักทายบนปก */
+.card-greeting {
+    font-size: 1.4rem;
+    color: #FF4081;
+    margin-bottom: 30px;
+}
+
+/* คำใบ้ "เปิดสิ" */
+.card-open-hint {
+    margin-top: 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #AD1457;
+    animation: bounce 1.2s infinite;
+}
+
+/* อนิเมชั่นเด้งๆ */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* ดอกไม้ประดับ */
+.flower-decoration {
+    position: absolute;
+    font-size: 3rem;
+    color: #FF80AB;
+    opacity: 0.7;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+}
+
+.top-left {
+    top: 20px;
+    left: 20px;
+    transform: rotate(-20deg);
+}
+
+.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    transform: rotate(30deg);
+}
+
+/* ข้อความอวยพรด้านใน */
+.card-message {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #4E342E;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* ข้อความเน้นย้ำ */
+.card-emphasis {
+    font-size: 1.3rem;
+    font-weight: 600; /* ปรับจาก 700 เป็น 600 ให้ดูเข้ากับ Kanit */
+    color: #E91E63;
+    margin-bottom: 30px;
+}
+
+/* ลายเซ็น */
+.card-signature {
+    margin-top: 30px;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: #795548;
+    text-align: right;
+    width: 100%;
+    padding-right: 20px;
+}
+
+/* ลิงก์กลับหน้าแรก (ที่อยู่ด้านในการ์ด) */
+.card-back .back-link {
+    margin-top: 30px;
+    color: #FF4081;
+    font-size: 1rem;
+    text-decoration: none;
+    /* เปลี่ยนฟอนต์ลิงก์กลับเป็น Kanit */
+    font-family: 'Kanit', sans-serif;
+}
+
+.card-back .back-link:hover {
+    color: #AD1457;
+    text-decoration: underline;
+}
